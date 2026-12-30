@@ -1,0 +1,167 @@
+MAV1 dogfood - clean verification log
+tool: mav-verify 0.1.0
+built from: .research-cache/breakthroughs/rnd/manifest-audit-verifier (manifest-audit-verifier 0.1.0)
+date: 2026-12-30T15:25:25Z
+root: /home/proart/repofix2/wlt9/staging (a copy of the pinned artifacts taken from the repository checkouts)
+registry snapshot: cratesio-snapshot.txt (crates.io API, user-agent superinstance-research-staging, fetched 2026-12-30)
+
+== both manifests, one set
+$ mav-verify weightloom-stack.mav camel-conformance.mav --registry /home/proart/repofix2/wlt9/build/out/cratesio-snapshot.txt --root /home/proart/repofix2/wlt9/staging
+exit: 0
+--- stdout ---
+MAV-REPORT-1
+manifests: 2
+manifest weightloom-stack.mav subject=weightloom-stack@0.1.0 schema=weightloom/manifest/v1 generated_ms=1798644226214 provides=20 requires=20 declares=0
+manifest camel-conformance.mav subject=camel@0.1.3 schema=camel/conformance/v1 generated_ms=1798644226214 provides=25 requires=25 declares=1
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/src/adapter.rs sha256=d23a180c76ba2dea6694d08aada29443dfe1fcc72e4cd647b04e98eb4d0cf83a
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/src/merge.rs sha256=1a4befca3e8d47ff6eb47b85637ba268f82133bdf3ba200927d45ce5bfa8a98d
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/docs/verdict-log-mapping.md sha256=97ee4ff982f2e629a7b896caf4e876baa0e5409b36c110d2452028646d97ea37
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/tamper.rs sha256=496f9dc07677e07758036fe84b45ec761f609313476b2b140469d18edd3b047e
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/adapter_golden.rs sha256=a2490b5ddacad9103eaebb6e0ca30de5b5aa5db89bbffc3a583d23075474b909
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/encoding_determinism.rs sha256=e934984013eae0726b120b1e592d5ed2e5d8a59ba77487b1155cf6726c3dba2a
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/conflicts.rs sha256=11b327f7f91ba4d0b53ca894e82ade04f483ee7f0400d125a6b2229a66ea4159
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/src/adapter.rs sha256=ddbe924dcce56d9f657c9667790f2e10d71db9aa98763af72ceda639174f6159
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/src/run.rs sha256=c9f95d900df70480b8bf0e569dc56e8832834aaefc870fb0275db77549ecd49b
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/docs/verdict-log-mapping.md sha256=6fb629559bc8afff8ce1513aeed3a48ec33739cb1093a85c4c25a306a1dc77cc
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/golden.rs sha256=95178b99ce46c86cb6412c548f03c014fb7f0785bb443f59bc5e421178437044
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/golden/verdict-weight.golden.jsonl sha256=26c9f388efaf5528a61361d281981aa385e0bc8b600ee23b69c773caf1631fa5
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/contract.rs sha256=82ca6e1a080e77e3adc1edc6ca4b8f5253d58731d6e41e598273a7a237e802ef
+pin weightloom-stack.mav tensor-region-merge@0.1.0 tensor-region-merge/src/merge.rs sha256=d84e65703de1d981397cefe3e6ec923a31163c738f94341439d160f19e423c3f
+pin weightloom-stack.mav tensor-region-merge@0.1.0 tensor-region-merge/tests/golden_fixtures.rs sha256=f94bd30614fcda5452ed841b9f3ccb29cd3e6179529bbe1bff5051135552bf57
+pin weightloom-stack.mav weight-lattice@0.1.0 weight-lattice/src/lib.rs sha256=4e9cad6b38359f54771f9c6cc01278b976624263c5a4f013bfebd5a9d85d6c5a
+pin weightloom-stack.mav weight-lattice@0.1.0 weight-lattice/tests/golden_fixtures.rs sha256=3926d4ca1c62a612ae403c61e937c7457e416ff1f6d594ca061f0470f5fb534c
+pin weightloom-stack.mav determinism-harness@0.1.0 determinism-harness/tests/goldens.rs sha256=52067a88ce3385cdf7f2e91dfd062ad24e89982ad91c79039d547090640493ad
+pin weightloom-stack.mav determinism-harness@0.1.0 determinism-harness/tests/replay_determinism.rs sha256=3da20fdb71ea8bd50daecd83cfb676f09a9c3519682dcc5d9e3731e124cba8fe
+pin weightloom-stack.mav verdict-log@0.1.4 verdict-log/schema/verdict-log.run.v1.schema.json sha256=515f100f4f4e097e33a8b63db9b829ad86e597108bec64c8dea173ca9417640e
+pin camel-conformance.mav camel@0.1.3 conformance/tools/gen_pairs.py sha256=ea195c555d802f6f31a43b376b1e3907bff653cfaa4da134d79c3526f9a5cf46
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/golden.pair sha256=cfa6a4ab5b4b892e2647a4cf0a0ef68b5a2ed7b8dc9ce3bcddda21dacbf6889e
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/manifest.tsv sha256=1af29dff3584ddef8d24f1bb5b0858c0bec01fc8c2f18707ef6adb3fd7933698
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/manifest.tsv sha256=228ff262272219a012399d361a7eeddb89f99d0273622fd83009e4b4e5dd910a
+pin camel-conformance.mav camel@0.1.3 conformance/results/p2-results.json sha256=093a19b704766b4d806bad98e39565bb687a4bcb67bc5615dd8c2aacd05d46a8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0000.pair sha256=9aea7efe219c45896b6cc6870ac2455ab3b47c2f71d468ab2f20a8e7392562bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0001.pair sha256=295ebc95f40a04aab5c33b595c5d17b290fd9a1bc7e66a0412fae2db4f6aa690
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0002.pair sha256=d523bba83a00342109eb6ce3113f9500df6c722055c5d8c59fb454b6ba91a4c8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0003.pair sha256=9cc1a81e676c0c3759268b83b8a24d6b8f13fdad505cfe3bcea60a670ff0ee17
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0004.pair sha256=227b62bf077c66927d9a67f3331691f95f5700633dadba6abe5fb31a613a7a1d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0005.pair sha256=d001375e7c84cfae3439a5c61449f9308593ec27cc65816f49d0bba434a12260
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0006.pair sha256=77d6a9accfacedca99380f350f80fece40bfb01adb35a77536d0190a76ea247f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0007.pair sha256=5cccbf19774f1563a2b68d38f3069053f6f6da03eac88b3616fea0adf8595142
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0008.pair sha256=d6a2a2dc514b42952d389a59225dbf1ab0ca1b9d63f95a52e5ad14d5852d78eb
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0009.pair sha256=20f3f668f11cee3d04a845017cfcc7daeec00f5296feb1e140ebf643fa3bca5d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0000.pair sha256=2b85fac12a4d78548c96fc6e61f6866fbff0fe22c32f864ba6a9cf902a7d0050
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0001.pair sha256=0e64c3dbcd18f17a03cd3a5b57c6a1be3752ea936b5da249a7480b79eab384bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0002.pair sha256=58722aa00d29c773573dcfb7e158a110ed7832d90af1f0b119d956e55bd85034
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0003.pair sha256=24c78922c0696123baa9900d2bd2e0e81d0b40ae85d36a16887b822587da5e92
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0004.pair sha256=10cb31acbe55001b9025d96cecc012f707dd7c7f918e070a01a5940b4fe65eff
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0005.pair sha256=72e472c3de888f7e1ff86440e936ca5904d7d82bdc1401017bbc995600f6d08f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0006.pair sha256=3a7edaf711222f99e6db36b4b573d1bcfcb4ce1ae1990deff929040438a29f0a
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0007.pair sha256=deaec9ee4583e548d99f30f52d9fda80c9413fe7ae7fdc42c13b7c8ecd0f7ec2
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0008.pair sha256=3182b8ce1c71f038c10f2b70603d54ef459ebd7f3a552eb3bc6798da2857dd98
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0009.pair sha256=b2434b10723348b95ba237c01ca37f8533d1d48bc70d6610eb67751a6b28b02f
+errors: 0
+warnings: 0
+report-digest: 9ab608bfdb667b5846edb9a799a942e5746dd8b7420ccb2b72ede515f309790e
+
+== weightloom stack manifest only
+$ mav-verify weightloom-stack.mav --registry /home/proart/repofix2/wlt9/build/out/cratesio-snapshot.txt --root /home/proart/repofix2/wlt9/staging
+exit: 0
+--- stdout ---
+MAV-REPORT-1
+manifests: 1
+manifest weightloom-stack.mav subject=weightloom-stack@0.1.0 schema=weightloom/manifest/v1 generated_ms=1798644226214 provides=20 requires=20 declares=0
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/src/adapter.rs sha256=d23a180c76ba2dea6694d08aada29443dfe1fcc72e4cd647b04e98eb4d0cf83a
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/src/merge.rs sha256=1a4befca3e8d47ff6eb47b85637ba268f82133bdf3ba200927d45ce5bfa8a98d
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/docs/verdict-log-mapping.md sha256=97ee4ff982f2e629a7b896caf4e876baa0e5409b36c110d2452028646d97ea37
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/tamper.rs sha256=496f9dc07677e07758036fe84b45ec761f609313476b2b140469d18edd3b047e
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/adapter_golden.rs sha256=a2490b5ddacad9103eaebb6e0ca30de5b5aa5db89bbffc3a583d23075474b909
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/encoding_determinism.rs sha256=e934984013eae0726b120b1e592d5ed2e5d8a59ba77487b1155cf6726c3dba2a
+pin weightloom-stack.mav weight-journal@0.1.1 weight-journal/tests/conflicts.rs sha256=11b327f7f91ba4d0b53ca894e82ade04f483ee7f0400d125a6b2229a66ea4159
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/src/adapter.rs sha256=ddbe924dcce56d9f657c9667790f2e10d71db9aa98763af72ceda639174f6159
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/src/run.rs sha256=c9f95d900df70480b8bf0e569dc56e8832834aaefc870fb0275db77549ecd49b
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/docs/verdict-log-mapping.md sha256=6fb629559bc8afff8ce1513aeed3a48ec33739cb1093a85c4c25a306a1dc77cc
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/golden.rs sha256=95178b99ce46c86cb6412c548f03c014fb7f0785bb443f59bc5e421178437044
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/golden/verdict-weight.golden.jsonl sha256=26c9f388efaf5528a61361d281981aa385e0bc8b600ee23b69c773caf1631fa5
+pin weightloom-stack.mav verdict-weight@0.1.1 verdict-weight/tests/contract.rs sha256=82ca6e1a080e77e3adc1edc6ca4b8f5253d58731d6e41e598273a7a237e802ef
+pin weightloom-stack.mav tensor-region-merge@0.1.0 tensor-region-merge/src/merge.rs sha256=d84e65703de1d981397cefe3e6ec923a31163c738f94341439d160f19e423c3f
+pin weightloom-stack.mav tensor-region-merge@0.1.0 tensor-region-merge/tests/golden_fixtures.rs sha256=f94bd30614fcda5452ed841b9f3ccb29cd3e6179529bbe1bff5051135552bf57
+pin weightloom-stack.mav weight-lattice@0.1.0 weight-lattice/src/lib.rs sha256=4e9cad6b38359f54771f9c6cc01278b976624263c5a4f013bfebd5a9d85d6c5a
+pin weightloom-stack.mav weight-lattice@0.1.0 weight-lattice/tests/golden_fixtures.rs sha256=3926d4ca1c62a612ae403c61e937c7457e416ff1f6d594ca061f0470f5fb534c
+pin weightloom-stack.mav determinism-harness@0.1.0 determinism-harness/tests/goldens.rs sha256=52067a88ce3385cdf7f2e91dfd062ad24e89982ad91c79039d547090640493ad
+pin weightloom-stack.mav determinism-harness@0.1.0 determinism-harness/tests/replay_determinism.rs sha256=3da20fdb71ea8bd50daecd83cfb676f09a9c3519682dcc5d9e3731e124cba8fe
+pin weightloom-stack.mav verdict-log@0.1.4 verdict-log/schema/verdict-log.run.v1.schema.json sha256=515f100f4f4e097e33a8b63db9b829ad86e597108bec64c8dea173ca9417640e
+errors: 0
+warnings: 0
+report-digest: e8a66ed7677c11663c7ea5fa17bf79b8dc8b906de10009b291a8f91e19d8c4f7
+
+== camel conformance manifest only
+$ mav-verify camel-conformance.mav --registry /home/proart/repofix2/wlt9/build/out/cratesio-snapshot.txt --root /home/proart/repofix2/wlt9/staging
+exit: 0
+--- stdout ---
+MAV-REPORT-1
+manifests: 1
+manifest camel-conformance.mav subject=camel@0.1.3 schema=camel/conformance/v1 generated_ms=1798644226214 provides=25 requires=25 declares=1
+pin camel-conformance.mav camel@0.1.3 conformance/tools/gen_pairs.py sha256=ea195c555d802f6f31a43b376b1e3907bff653cfaa4da134d79c3526f9a5cf46
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/golden.pair sha256=cfa6a4ab5b4b892e2647a4cf0a0ef68b5a2ed7b8dc9ce3bcddda21dacbf6889e
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/manifest.tsv sha256=1af29dff3584ddef8d24f1bb5b0858c0bec01fc8c2f18707ef6adb3fd7933698
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/manifest.tsv sha256=228ff262272219a012399d361a7eeddb89f99d0273622fd83009e4b4e5dd910a
+pin camel-conformance.mav camel@0.1.3 conformance/results/p2-results.json sha256=093a19b704766b4d806bad98e39565bb687a4bcb67bc5615dd8c2aacd05d46a8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0000.pair sha256=9aea7efe219c45896b6cc6870ac2455ab3b47c2f71d468ab2f20a8e7392562bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0001.pair sha256=295ebc95f40a04aab5c33b595c5d17b290fd9a1bc7e66a0412fae2db4f6aa690
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0002.pair sha256=d523bba83a00342109eb6ce3113f9500df6c722055c5d8c59fb454b6ba91a4c8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0003.pair sha256=9cc1a81e676c0c3759268b83b8a24d6b8f13fdad505cfe3bcea60a670ff0ee17
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0004.pair sha256=227b62bf077c66927d9a67f3331691f95f5700633dadba6abe5fb31a613a7a1d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0005.pair sha256=d001375e7c84cfae3439a5c61449f9308593ec27cc65816f49d0bba434a12260
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0006.pair sha256=77d6a9accfacedca99380f350f80fece40bfb01adb35a77536d0190a76ea247f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0007.pair sha256=5cccbf19774f1563a2b68d38f3069053f6f6da03eac88b3616fea0adf8595142
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0008.pair sha256=d6a2a2dc514b42952d389a59225dbf1ab0ca1b9d63f95a52e5ad14d5852d78eb
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0009.pair sha256=20f3f668f11cee3d04a845017cfcc7daeec00f5296feb1e140ebf643fa3bca5d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0000.pair sha256=2b85fac12a4d78548c96fc6e61f6866fbff0fe22c32f864ba6a9cf902a7d0050
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0001.pair sha256=0e64c3dbcd18f17a03cd3a5b57c6a1be3752ea936b5da249a7480b79eab384bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0002.pair sha256=58722aa00d29c773573dcfb7e158a110ed7832d90af1f0b119d956e55bd85034
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0003.pair sha256=24c78922c0696123baa9900d2bd2e0e81d0b40ae85d36a16887b822587da5e92
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0004.pair sha256=10cb31acbe55001b9025d96cecc012f707dd7c7f918e070a01a5940b4fe65eff
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0005.pair sha256=72e472c3de888f7e1ff86440e936ca5904d7d82bdc1401017bbc995600f6d08f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0006.pair sha256=3a7edaf711222f99e6db36b4b573d1bcfcb4ce1ae1990deff929040438a29f0a
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0007.pair sha256=deaec9ee4583e548d99f30f52d9fda80c9413fe7ae7fdc42c13b7c8ecd0f7ec2
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0008.pair sha256=3182b8ce1c71f038c10f2b70603d54ef459ebd7f3a552eb3bc6798da2857dd98
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0009.pair sha256=b2434b10723348b95ba237c01ca37f8533d1d48bc70d6610eb67751a6b28b02f
+errors: 0
+warnings: 0
+report-digest: 88788399afee87fc4497b8f3617d86e567b813aa262c403a84ed2cf708a6c011
+
+== camel conformance manifest only, no registry snapshot
+$ mav-verify camel-conformance.mav --root /home/proart/repofix2/wlt9/staging
+exit: 0
+--- stdout ---
+MAV-REPORT-1
+manifests: 1
+manifest camel-conformance.mav subject=camel@0.1.3 schema=camel/conformance/v1 generated_ms=1798644226214 provides=25 requires=25 declares=1
+pin camel-conformance.mav camel@0.1.3 conformance/tools/gen_pairs.py sha256=ea195c555d802f6f31a43b376b1e3907bff653cfaa4da134d79c3526f9a5cf46
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/golden.pair sha256=cfa6a4ab5b4b892e2647a4cf0a0ef68b5a2ed7b8dc9ce3bcddda21dacbf6889e
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/manifest.tsv sha256=1af29dff3584ddef8d24f1bb5b0858c0bec01fc8c2f18707ef6adb3fd7933698
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/manifest.tsv sha256=228ff262272219a012399d361a7eeddb89f99d0273622fd83009e4b4e5dd910a
+pin camel-conformance.mav camel@0.1.3 conformance/results/p2-results.json sha256=093a19b704766b4d806bad98e39565bb687a4bcb67bc5615dd8c2aacd05d46a8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0000.pair sha256=9aea7efe219c45896b6cc6870ac2455ab3b47c2f71d468ab2f20a8e7392562bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0001.pair sha256=295ebc95f40a04aab5c33b595c5d17b290fd9a1bc7e66a0412fae2db4f6aa690
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0002.pair sha256=d523bba83a00342109eb6ce3113f9500df6c722055c5d8c59fb454b6ba91a4c8
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0003.pair sha256=9cc1a81e676c0c3759268b83b8a24d6b8f13fdad505cfe3bcea60a670ff0ee17
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0004.pair sha256=227b62bf077c66927d9a67f3331691f95f5700633dadba6abe5fb31a613a7a1d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0005.pair sha256=d001375e7c84cfae3439a5c61449f9308593ec27cc65816f49d0bba434a12260
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0006.pair sha256=77d6a9accfacedca99380f350f80fece40bfb01adb35a77536d0190a76ea247f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0007.pair sha256=5cccbf19774f1563a2b68d38f3069053f6f6da03eac88b3616fea0adf8595142
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0008.pair sha256=d6a2a2dc514b42952d389a59225dbf1ab0ca1b9d63f95a52e5ad14d5852d78eb
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/valid/v0009.pair sha256=20f3f668f11cee3d04a845017cfcc7daeec00f5296feb1e140ebf643fa3bca5d
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0000.pair sha256=2b85fac12a4d78548c96fc6e61f6866fbff0fe22c32f864ba6a9cf902a7d0050
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0001.pair sha256=0e64c3dbcd18f17a03cd3a5b57c6a1be3752ea936b5da249a7480b79eab384bf
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0002.pair sha256=58722aa00d29c773573dcfb7e158a110ed7832d90af1f0b119d956e55bd85034
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0003.pair sha256=24c78922c0696123baa9900d2bd2e0e81d0b40ae85d36a16887b822587da5e92
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0004.pair sha256=10cb31acbe55001b9025d96cecc012f707dd7c7f918e070a01a5940b4fe65eff
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0005.pair sha256=72e472c3de888f7e1ff86440e936ca5904d7d82bdc1401017bbc995600f6d08f
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0006.pair sha256=3a7edaf711222f99e6db36b4b573d1bcfcb4ce1ae1990deff929040438a29f0a
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0007.pair sha256=deaec9ee4583e548d99f30f52d9fda80c9413fe7ae7fdc42c13b7c8ecd0f7ec2
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0008.pair sha256=3182b8ce1c71f038c10f2b70603d54ef459ebd7f3a552eb3bc6798da2857dd98
+pin camel-conformance.mav camel@0.1.3 conformance/fixtures/p2/invalid/i0009.pair sha256=b2434b10723348b95ba237c01ca37f8533d1d48bc70d6610eb67751a6b28b02f
+errors: 0
+warnings: 0
+report-digest: 88788399afee87fc4497b8f3617d86e567b813aa262c403a84ed2cf708a6c011
+

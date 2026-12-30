@@ -1,0 +1,95 @@
+MAV1
+# The weightloom stack, expressed as ONE MAV1 manifest over REAL artifacts.
+#
+# Sources: the SuperInstance GitHub repositories, at their published
+# versions. Every digest below is sha256sum of the bytes on disk at the
+# clone's HEAD; for weight-journal, verdict-weight, tensor-region-merge,
+# determinism-harness and weight-lattice those bytes are byte-identical to
+# the published crates.io .crate tarball (verified by unpacking the
+# tarballs and diffing every non-doc file).
+#
+# Where the local build tree under .research-cache/weightloom/crates/
+# differs from the repository HEAD, the REPOSITORY bytes win and are the
+# ones pinned here: verdict-weight/tests/golden/verdict-weight.golden.jsonl
+# (repo 26c9f388..., local 28e9a2ed...) and verdict-weight/tests/golden.rs
+# (repo 95178b99..., local 82c8d83c...).
+#
+# Artifact paths are relative to a root that contains one directory per
+# repository. Verify with:
+#   mav-verify weightloom-stack.mav --registry cratesio-snapshot.txt --root <root>
+# where <root> holds weight-journal/, verdict-weight/, tensor-region-merge/,
+# weight-lattice/, determinism-harness/ and verdict-log/.
+#
+# MAV1 notes (0.1.0 dogfood):
+#  * The subject below is 'weightloom-stack@0.1.0', which is NOT a published
+#    crate: MAV1's subject field names exactly one crate@version, so a
+#    manifest about a set of crates has to name a pseudo-crate.
+#  * Edge records carry no consumer field, so the consuming crate can only
+#    live in the comment above each edge.
+#  * Every pin is bound to an edge. MAV1 has no 'inspection only' pin, and
+#    an unbound pin is reported as UNCONSUMED-PIN.
+manifest weightloom-stack@0.1.0
+schema weightloom/manifest/v1
+generated_ms 1798644226214
+provides weight-journal@0.1.1 artifact weight-journal/src/adapter.rs sha256 d23a180c76ba2dea6694d08aada29443dfe1fcc72e4cd647b04e98eb4d0cf83a schema verdict-log/run/v1
+provides weight-journal@0.1.1 artifact weight-journal/src/merge.rs sha256 1a4befca3e8d47ff6eb47b85637ba268f82133bdf3ba200927d45ce5bfa8a98d schema weight-journal/merge/v1
+provides weight-journal@0.1.1 artifact weight-journal/docs/verdict-log-mapping.md sha256 97ee4ff982f2e629a7b896caf4e876baa0e5409b36c110d2452028646d97ea37 schema verdict-log/mapping/v1
+provides weight-journal@0.1.1 artifact weight-journal/tests/tamper.rs sha256 496f9dc07677e07758036fe84b45ec761f609313476b2b140469d18edd3b047e schema weight-journal/golden-test/v1
+provides weight-journal@0.1.1 artifact weight-journal/tests/adapter_golden.rs sha256 a2490b5ddacad9103eaebb6e0ca30de5b5aa5db89bbffc3a583d23075474b909 schema weight-journal/golden-test/v1
+provides weight-journal@0.1.1 artifact weight-journal/tests/encoding_determinism.rs sha256 e934984013eae0726b120b1e592d5ed2e5d8a59ba77487b1155cf6726c3dba2a schema weight-journal/golden-test/v1
+provides weight-journal@0.1.1 artifact weight-journal/tests/conflicts.rs sha256 11b327f7f91ba4d0b53ca894e82ade04f483ee7f0400d125a6b2229a66ea4159 schema weight-journal/golden-test/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/src/adapter.rs sha256 ddbe924dcce56d9f657c9667790f2e10d71db9aa98763af72ceda639174f6159 schema verdict-log/run/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/src/run.rs sha256 c9f95d900df70480b8bf0e569dc56e8832834aaefc870fb0275db77549ecd49b schema verdict-log/run/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/docs/verdict-log-mapping.md sha256 6fb629559bc8afff8ce1513aeed3a48ec33739cb1093a85c4c25a306a1dc77cc schema verdict-log/mapping/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/tests/golden.rs sha256 95178b99ce46c86cb6412c548f03c014fb7f0785bb443f59bc5e421178437044 schema verdict-weight/golden-test/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/tests/golden/verdict-weight.golden.jsonl sha256 26c9f388efaf5528a61361d281981aa385e0bc8b600ee23b69c773caf1631fa5 schema verdict-log/run/v1
+provides verdict-weight@0.1.1 artifact verdict-weight/tests/contract.rs sha256 82ca6e1a080e77e3adc1edc6ca4b8f5253d58731d6e41e598273a7a237e802ef schema verdict-weight/golden-test/v1
+provides tensor-region-merge@0.1.0 artifact tensor-region-merge/src/merge.rs sha256 d84e65703de1d981397cefe3e6ec923a31163c738f94341439d160f19e423c3f schema tensor-region-merge/merge/v1
+provides tensor-region-merge@0.1.0 artifact tensor-region-merge/tests/golden_fixtures.rs sha256 f94bd30614fcda5452ed841b9f3ccb29cd3e6179529bbe1bff5051135552bf57 schema tensor-region-merge/golden-test/v1
+provides weight-lattice@0.1.0 artifact weight-lattice/src/lib.rs sha256 4e9cad6b38359f54771f9c6cc01278b976624263c5a4f013bfebd5a9d85d6c5a schema weight-lattice/state/v1
+provides weight-lattice@0.1.0 artifact weight-lattice/tests/golden_fixtures.rs sha256 3926d4ca1c62a612ae403c61e937c7457e416ff1f6d594ca061f0470f5fb534c schema weight-lattice/golden-test/v1
+provides determinism-harness@0.1.0 artifact determinism-harness/tests/goldens.rs sha256 52067a88ce3385cdf7f2e91dfd062ad24e89982ad91c79039d547090640493ad schema determinism-harness/golden-test/v1
+provides determinism-harness@0.1.0 artifact determinism-harness/tests/replay_determinism.rs sha256 3da20fdb71ea8bd50daecd83cfb676f09a9c3519682dcc5d9e3731e124cba8fe schema determinism-harness/replay-test/v1
+provides verdict-log@0.1.4 artifact verdict-log/schema/verdict-log.run.v1.schema.json sha256 515f100f4f4e097e33a8b63db9b829ad86e597108bec64c8dea173ca9417640e schema verdict-log/schema/v1
+#
+# Consumption edges.
+# consumer: weight-lattice@0.1.0 (src/lib.rs: 'the state-side companion to tensor-region-merge')
+requires tensor-region-merge@^0.1.0 artifact tensor-region-merge/src/merge.rs
+# consumer: weight-journal@0.1.1 and verdict-weight@0.1.1 (both conform to verdict-log/run/v1 and cite this file by path and line)
+requires verdict-log@^0.1.4 artifact verdict-log/schema/verdict-log.run.v1.schema.json
+# consumer: verdict-weight@0.1.1 tests/golden.rs (the only file-level read of a golden artifact in the stack)
+requires verdict-weight@^0.1.1 artifact verdict-weight/tests/golden/verdict-weight.golden.jsonl
+# consumer: verdict-weight@0.1.1 (src/adapter.rs mirrors the journal record layout: REGION_LEN=48, RECORD_HEADER_LEN=21)
+requires weight-journal@^0.1.1 artifact weight-journal/src/adapter.rs
+# consumer: tensor-region-merge@0.1.0 (src/merge.rs: 'the same discipline weight-journal journal merge uses')
+requires weight-journal@^0.1.1 artifact weight-journal/src/merge.rs
+# self-binding: the determinism-harness@0.1.0 audit surface includes this file
+requires determinism-harness@^0.1.0 artifact determinism-harness/tests/goldens.rs
+# self-binding: the determinism-harness@0.1.0 audit surface includes this file
+requires determinism-harness@^0.1.0 artifact determinism-harness/tests/replay_determinism.rs
+# self-binding: the tensor-region-merge@0.1.0 audit surface includes this file
+requires tensor-region-merge@^0.1.0 artifact tensor-region-merge/tests/golden_fixtures.rs
+# self-binding: the verdict-weight@0.1.1 audit surface includes this file
+requires verdict-weight@^0.1.1 artifact verdict-weight/docs/verdict-log-mapping.md
+# self-binding: the verdict-weight@0.1.1 audit surface includes this file
+requires verdict-weight@^0.1.1 artifact verdict-weight/src/adapter.rs
+# self-binding: the verdict-weight@0.1.1 audit surface includes this file
+requires verdict-weight@^0.1.1 artifact verdict-weight/src/run.rs
+# self-binding: the verdict-weight@0.1.1 audit surface includes this file
+requires verdict-weight@^0.1.1 artifact verdict-weight/tests/contract.rs
+# self-binding: the verdict-weight@0.1.1 audit surface includes this file
+requires verdict-weight@^0.1.1 artifact verdict-weight/tests/golden.rs
+# self-binding: the weight-journal@0.1.1 audit surface includes this file
+requires weight-journal@^0.1.1 artifact weight-journal/docs/verdict-log-mapping.md
+# consumer: weight-journal@0.1.1 (adapter golden over the verdict-log/run/v1 shape)
+requires weight-journal@^0.1.1 artifact weight-journal/tests/adapter_golden.rs
+# self-binding: the weight-journal@0.1.1 audit surface includes this file
+requires weight-journal@^0.1.1 artifact weight-journal/tests/conflicts.rs
+# self-binding: the weight-journal@0.1.1 audit surface includes this file
+requires weight-journal@^0.1.1 artifact weight-journal/tests/encoding_determinism.rs
+# self-binding: the weight-journal@0.1.1 audit surface includes this file
+requires weight-journal@^0.1.1 artifact weight-journal/tests/tamper.rs
+# self-binding: the weight-lattice@0.1.0 audit surface includes this file
+requires weight-lattice@^0.1.0 artifact weight-lattice/src/lib.rs
+# self-binding: the weight-lattice@0.1.0 audit surface includes this file
+requires weight-lattice@^0.1.0 artifact weight-lattice/tests/golden_fixtures.rs

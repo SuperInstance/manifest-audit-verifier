@@ -1,0 +1,112 @@
+MAV1
+# The camel conformance corpus, expressed as MAV1 over REAL artifacts.
+#
+# Sources: the SuperInstance/camel repository at v0.1.3 (HEAD 7f59884).
+# NOTE: conformance/ is NOT part of the published camel 0.1.3 .crate
+# tarball (which ships src/ and tests/ only), so 'camel@0.1.3' here is a
+# proxy for the repository state, not a statement about crate contents.
+#
+# Corpus: conformance/fixtures/p2 holds 480 .pair fixtures (240 valid,
+# 240 invalid) plus manifest.tsv. The authoritative digest of that tree is
+# the corpus tree digest
+#   6acd927778a1175ad44caa4ebd850a0ea4c6121f749820b085074d878aa6ea0d
+# (sha256 over sorted '<sha256(file)>  <relpath>' lines, as computed by
+# conformance/tools/gen_pairs.py:tree_digest), which matches
+# conformance/RESULTS-P2.md and conformance/results/p2-results.json.
+#
+# MAV1 GAP: MAV1 has no tree/directory digest directive. The corpus digest
+# above therefore lives in a comment, where it is NOT machine-checked. The
+# workaround used here is per-file provides for the corpus index
+# (fixtures/p2/manifest.tsv), the normative golden (fixtures/golden.pair),
+# the generator (tools/gen_pairs.py), the results file, and a deterministic
+# 20-fixture sample (p2/valid/v0000..v0009.pair, p2/invalid/i0000..i0009.pair),
+# plus one 'declares' edge naming the corpus directory. That samples 20 of
+# 480 fixtures (4.2 percent): the other 460 are pinned by the corpus index
+# but their bytes are not pinned here.
+#
+# Artifact paths are relative to the camel repository root. Verify with:
+#   mav-verify camel-conformance.mav --registry cratesio-snapshot.txt --root .
+# from the repository root (or --root <dir> holding a conformance/ copy).
+manifest camel@0.1.3
+schema camel/conformance/v1
+generated_ms 1798644226214
+provides camel@0.1.3 artifact conformance/tools/gen_pairs.py sha256 ea195c555d802f6f31a43b376b1e3907bff653cfaa4da134d79c3526f9a5cf46 schema camel/conformance-tools/v1
+provides camel@0.1.3 artifact conformance/fixtures/golden.pair sha256 cfa6a4ab5b4b892e2647a4cf0a0ef68b5a2ed7b8dc9ce3bcddda21dacbf6889e schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/manifest.tsv sha256 1af29dff3584ddef8d24f1bb5b0858c0bec01fc8c2f18707ef6adb3fd7933698 schema camel/fixture-manifest/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/manifest.tsv sha256 228ff262272219a012399d361a7eeddb89f99d0273622fd83009e4b4e5dd910a schema camel/fixture-manifest/v1
+provides camel@0.1.3 artifact conformance/results/p2-results.json sha256 093a19b704766b4d806bad98e39565bb687a4bcb67bc5615dd8c2aacd05d46a8 schema camel/conformance-results/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0000.pair sha256 9aea7efe219c45896b6cc6870ac2455ab3b47c2f71d468ab2f20a8e7392562bf schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0001.pair sha256 295ebc95f40a04aab5c33b595c5d17b290fd9a1bc7e66a0412fae2db4f6aa690 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0002.pair sha256 d523bba83a00342109eb6ce3113f9500df6c722055c5d8c59fb454b6ba91a4c8 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0003.pair sha256 9cc1a81e676c0c3759268b83b8a24d6b8f13fdad505cfe3bcea60a670ff0ee17 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0004.pair sha256 227b62bf077c66927d9a67f3331691f95f5700633dadba6abe5fb31a613a7a1d schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0005.pair sha256 d001375e7c84cfae3439a5c61449f9308593ec27cc65816f49d0bba434a12260 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0006.pair sha256 77d6a9accfacedca99380f350f80fece40bfb01adb35a77536d0190a76ea247f schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0007.pair sha256 5cccbf19774f1563a2b68d38f3069053f6f6da03eac88b3616fea0adf8595142 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0008.pair sha256 d6a2a2dc514b42952d389a59225dbf1ab0ca1b9d63f95a52e5ad14d5852d78eb schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/valid/v0009.pair sha256 20f3f668f11cee3d04a845017cfcc7daeec00f5296feb1e140ebf643fa3bca5d schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0000.pair sha256 2b85fac12a4d78548c96fc6e61f6866fbff0fe22c32f864ba6a9cf902a7d0050 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0001.pair sha256 0e64c3dbcd18f17a03cd3a5b57c6a1be3752ea936b5da249a7480b79eab384bf schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0002.pair sha256 58722aa00d29c773573dcfb7e158a110ed7832d90af1f0b119d956e55bd85034 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0003.pair sha256 24c78922c0696123baa9900d2bd2e0e81d0b40ae85d36a16887b822587da5e92 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0004.pair sha256 10cb31acbe55001b9025d96cecc012f707dd7c7f918e070a01a5940b4fe65eff schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0005.pair sha256 72e472c3de888f7e1ff86440e936ca5904d7d82bdc1401017bbc995600f6d08f schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0006.pair sha256 3a7edaf711222f99e6db36b4b573d1bcfcb4ce1ae1990deff929040438a29f0a schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0007.pair sha256 deaec9ee4583e548d99f30f52d9fda80c9413fe7ae7fdc42c13b7c8ecd0f7ec2 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0008.pair sha256 3182b8ce1c71f038c10f2b70603d54ef459ebd7f3a552eb3bc6798da2857dd98 schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/invalid/i0009.pair sha256 b2434b10723348b95ba237c01ca37f8533d1d48bc70d6610eb67751a6b28b02f schema camel/cam-pair/v1
+#
+# Consumption edges.
+# consumer: camel@0.1.3 (the corpus index: one row per fixture, verdict + code + family)
+requires camel@^0.1.3 artifact conformance/fixtures/p2/manifest.tsv
+# consumer: camel@0.1.3 (the generator that produced every fixture in the corpus)
+requires camel@^0.1.3 artifact conformance/tools/gen_pairs.py
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/golden.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/manifest.tsv
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0000.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0001.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0002.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0003.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0004.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0005.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0006.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0007.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0008.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/invalid/i0009.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0000.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0001.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0002.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0003.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0004.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0005.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0006.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0007.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0008.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/fixtures/p2/valid/v0009.pair
+# self-binding: camel@0.1.3 camel-verify consumes this fixture
+requires camel@^0.1.3 artifact conformance/results/p2-results.json
+# The full 480-file corpus is declared, not pinned: MAV1 cannot
+# express a directory digest (see the gap note in the header).
+declares camel@^0.1.3 artifact conformance/fixtures/p2
