@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tree as a `TREE-DIGEST-MISMATCH` naming the tree, the expected digest
   and the digest the bytes actually have.
 
+The finding ids in this section follow the 0.1.1 brief (G1 tree digest,
+G2 consumer field, G3 relation edges); the dogfood report that produced
+the list numbers the same three findings G1, G3 and G4, and the deferred
+set below is its G2 and G5-G10.
+
 ### Changed
 
 - A report over a set that contains a `MAV2` manifest is rendered as
