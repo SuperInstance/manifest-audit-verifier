@@ -220,6 +220,28 @@ impl VersionReq {
             }
         }
     }
+
+    /// The canonical text of this range, without whitespace.
+    ///
+    /// This is the form a manifest directive uses: the format separates
+    /// its fields by whitespace, so a range that needs to round-trip
+    /// through a directive line cannot carry a space.
+    pub fn to_compact_text(&self) -> String {
+        match self {
+            VersionReq::Any => alloc::string::ToString::to_string("*"),
+            VersionReq::Comparators(comparators) => {
+                let mut out = alloc::string::String::new();
+                for (i, c) in comparators.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    out.push_str(c.op.as_str());
+                    out.push_str(&c.version.to_text());
+                }
+                out
+            }
+        }
+    }
 }
 
 impl core::str::FromStr for VersionReq {

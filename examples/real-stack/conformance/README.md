@@ -5,6 +5,11 @@ This directory holds a **real** dogfood of MAV1 (`manifest-audit-verifier`
 is not a fixture: every digest below is the sha256 of bytes taken from a
 repository checkout or from a published `crates.io` tarball.
 
+> The **MAV2** run (0.1.1) is in [`mav2/`](mav2/): the same artifacts,
+expressed with a tree digest over the 481-file P2 corpus, a consumer on
+every edge and shape-level relation edges. This directory stays as the
+MAV1 back-compatibility evidence.
+
 ## Contents
 
 | File | What it is |

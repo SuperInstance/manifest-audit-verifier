@@ -1,6 +1,6 @@
 //! The checks.
 //!
-//! Four things get checked, and each one answers a different question a
+//! Five things get checked, and each one answers a different question a
 //! reader of a reproducibility manifest would ask:
 //!
 //! 1. **Schema and rule validity** — done by the parser
@@ -11,11 +11,14 @@
 //!    digest. A mismatch names the exact record: the manifest, the line,
 //!    the crate, the artifact, the expected digest, the actual digest and
 //!    the actual byte length.
-//! 3. **Registry agreement** — every pinned version must exist in the
+//! 3. **Tree evidence** (MAV2) — for every pinned tree, the directory must
+//!    exist, every file under it must be readable, and the fold over the
+//!    files must equal the declared tree digest.
+//! 4. **Registry agreement** — every pinned version must exist in the
 //!    registry snapshot, and every declared range must be satisfiable by
 //!    some published version. The snapshot is a file the caller supplies;
 //!    this crate performs no network access.
-//! 4. **Cross-crate consistency** — every `requires` edge must be matched
+//! 5. **Cross-crate consistency** — every `requires` edge must be matched
 //!    by a `provides` record for the same crate and artifact, at a version
 //!    inside the declared range. An edge with no matching record, or one
 //!    whose only records fall outside the range, is an error.
@@ -30,6 +33,7 @@ use crate::manifest::Manifest;
 use crate::registry::Registry;
 use crate::report::{Finding, FindingCode, Report, Severity};
 use crate::sha256::sha256;
+use crate::tree::tree_digest;
 use crate::version::VersionReq;
 
 /// A failure to read an artifact file.
@@ -39,6 +43,12 @@ pub enum ArtifactError {
     NotFound,
     /// The file exists but could not be read.
     Io(String),
+    /// The source cannot list directories at all.
+    ///
+    /// Sources that cannot enumerate a tree cannot verify a `MAV2`
+    /// `tree` record; the verifier says so rather than passing the
+    /// record unchecked.
+    Unsupported,
 }
 
 /// A source of artifact bytes.
@@ -54,6 +64,26 @@ pub trait ArtifactSource {
     /// Returns [`ArtifactError::NotFound`] when the artifact is absent and
     /// [`ArtifactError::Io`] when it could not be read.
     fn read(&self, root: &str, path: &str) -> Result<Vec<u8>, ArtifactError>;
+
+    /// List the files under the directory `path`, resolved against
+    /// `root`.
+    ///
+    /// The returned paths are relative to `path` and use `/` as the
+    /// separator. The order does not matter: the tree digest sorts before
+    /// it folds.
+    ///
+    /// The default implementation reports [`ArtifactError::Unsupported`],
+    /// so a source that only serves single files still compiles.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ArtifactError::NotFound`] when the directory is absent,
+    /// [`ArtifactError::Io`] when it could not be listed and
+    /// [`ArtifactError::Unsupported`] when the source cannot list
+    /// directories at all.
+    fn list_dir(&self, _root: &str, _path: &str) -> Result<Vec<String>, ArtifactError> {
+        Err(ArtifactError::Unsupported)
+    }
 }
 
 /// One manifest in the set under verification.
@@ -93,11 +123,20 @@ pub fn verify(input: &VerifyInput<'_>) -> Report {
     }
 
     for entry in input.entries {
+        for tree in &entry.manifest.trees {
+            check_tree(entry, tree, input, &mut findings);
+        }
+    }
+
+    for entry in input.entries {
         for requirement in &entry.manifest.requires {
             check_requirement(entry, requirement, input, &mut findings);
         }
         for declaration in &entry.manifest.declares {
             check_declaration(entry, declaration, input, &mut findings);
+        }
+        for relation in &entry.manifest.relations {
+            check_relation(entry, relation, input, &mut findings);
         }
     }
 
@@ -133,6 +172,17 @@ fn check_pin(
                 pin.line,
                 pin,
                 alloc::format!("cannot read {}: {}", pin.artifact, detail),
+            ));
+            return;
+        }
+        Err(ArtifactError::Unsupported) => {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::UnreadableFile,
+                entry,
+                pin.line,
+                pin,
+                alloc::format!("cannot read {}: source is unsupported", pin.artifact),
             ));
             return;
         }
@@ -173,6 +223,113 @@ fn check_pin(
                 ),
             ));
         }
+    }
+}
+
+/// Check a pinned directory tree (MAV2).
+fn check_tree(
+    entry: &ManifestEntry,
+    tree: &crate::manifest::Tree,
+    input: &VerifyInput<'_>,
+    findings: &mut Vec<Finding>,
+) {
+    let listing = match input.source.list_dir(&entry.root, &tree.root) {
+        Ok(listing) => listing,
+        Err(ArtifactError::NotFound) => {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::MissingTree,
+                entry,
+                tree.line,
+                tree,
+                alloc::format!("tree {}: directory not found: {}", tree.name, tree.root),
+            ));
+            return;
+        }
+        Err(ArtifactError::Io(detail)) => {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::UnreadableTree,
+                entry,
+                tree.line,
+                tree,
+                alloc::format!("tree {}: cannot list {}: {}", tree.name, tree.root, detail),
+            ));
+            return;
+        }
+        Err(ArtifactError::Unsupported) => {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::UnverifiableTree,
+                entry,
+                tree.line,
+                tree,
+                alloc::format!(
+                    "tree {}: cannot verify {}: the artifact source cannot list directories",
+                    tree.name,
+                    tree.root
+                ),
+            ));
+            return;
+        }
+    };
+
+    let mut pairs: Vec<(String, [u8; 32])> = Vec::new();
+    for relative in &listing {
+        let full = if tree.root.is_empty() {
+            relative.clone()
+        } else {
+            alloc::format!("{}/{}", tree.root, relative)
+        };
+        match input.source.read(&entry.root, &full) {
+            Ok(bytes) => pairs.push((relative.clone(), sha256(&bytes))),
+            Err(_) => {
+                findings.push(Finding::new(
+                    Severity::Error,
+                    FindingCode::UnreadableTree,
+                    entry,
+                    tree.line,
+                    tree,
+                    alloc::format!("tree {}: cannot read tree file: {}", tree.name, full),
+                ));
+                return;
+            }
+        }
+    }
+
+    let actual = tree_digest(&pairs);
+    if actual != tree.digest {
+        findings.push(Finding::new(
+            Severity::Error,
+            FindingCode::TreeDigestMismatch,
+            entry,
+            tree.line,
+            tree,
+            alloc::format!(
+                "expected sha256 {} but tree {} under {} hashes to {} ({} files)",
+                hex(&tree.digest),
+                tree.name,
+                tree.root,
+                hex(&actual),
+                pairs.len()
+            ),
+        ));
+    }
+    if pairs.len() as u64 != tree.files {
+        findings.push(Finding::new(
+            Severity::Error,
+            FindingCode::TreeFileCountMismatch,
+            entry,
+            tree.line,
+            tree,
+            alloc::format!(
+                "expected {} files but tree {} under {} holds {} files",
+                tree.files,
+                tree.name,
+                tree.root,
+                pairs.len()
+            ),
+        ));
     }
 }
 
@@ -286,6 +443,71 @@ fn check_declaration(
     }
 }
 
+/// Check a shape-level relation edge (MAV2).
+///
+/// A relation edge needs no local bytes: it states a coupling by shape.
+/// What it does need is a published crate on the other side, and — when
+/// the manifest names a schema and the artifact is also pinned locally —
+/// that the pinned artifact carries that schema.
+fn check_relation(
+    entry: &ManifestEntry,
+    relation: &crate::manifest::Relation,
+    input: &VerifyInput<'_>,
+    findings: &mut Vec<Finding>,
+) {
+    if let Some(registry) = input.registry {
+        if !registry.knows_crate(&relation.crate_name) {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::RelationCrateUnknown,
+                entry,
+                relation.line,
+                relation,
+                alloc::format!("{} is not in the registry snapshot", relation.crate_name),
+            ));
+        } else if !registry.satisfies(&relation.crate_name, &relation.range) {
+            findings.push(Finding::new(
+                Severity::Error,
+                FindingCode::RelationVersionUnpublished,
+                entry,
+                relation.line,
+                relation,
+                alloc::format!(
+                    "no published version of {} satisfies {}",
+                    relation.crate_name,
+                    relation.range.to_text()
+                ),
+            ));
+        }
+    }
+
+    let Some(expected) = &relation.schema else {
+        return;
+    };
+    for other in input.entries {
+        for pin in &other.manifest.provides {
+            if pin.crate_name == relation.crate_name
+                && pin.artifact == relation.artifact
+                && &pin.schema != expected
+            {
+                findings.push(Finding::new(
+                    Severity::Error,
+                    FindingCode::RelationSchemaMismatch,
+                    entry,
+                    relation.line,
+                    relation,
+                    alloc::format!(
+                        "{} claims schema {} but the pinned artifact carries {}",
+                        relation.artifact,
+                        expected,
+                        pin.schema
+                    ),
+                ));
+            }
+        }
+    }
+}
+
 /// A pinned artifact that no edge consumes is worth reporting, but it is
 /// not a failure: it may be the artifact a reader is meant to inspect.
 fn check_orphan_pins(input: &VerifyInput<'_>, findings: &mut Vec<Finding>) {
@@ -304,6 +526,11 @@ fn check_orphan_pins(input: &VerifyInput<'_>, findings: &mut Vec<Finding>) {
                     if declaration.crate_name == pin.crate_name
                         && declaration.artifact == pin.artifact
                     {
+                        used = true;
+                    }
+                }
+                for relation in &other.manifest.relations {
+                    if relation.crate_name == pin.crate_name && relation.artifact == pin.artifact {
                         used = true;
                     }
                 }

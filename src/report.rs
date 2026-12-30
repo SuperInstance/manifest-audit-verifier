@@ -4,10 +4,19 @@
 //! rendering is canonical: findings are sorted by manifest, then line, then
 //! code, so the same inputs always produce the same bytes and the same
 //! digest — in debug and in release builds alike.
+//!
+//! Two report renderings exist:
+//!
+//! - `MAV-REPORT-1` — the rendering of a set that contains only `MAV1`
+//!   manifests. It is byte-for-byte what 0.1.0 produced.
+//! - `MAV-REPORT-2` — the rendering of a set that contains at least one
+//!   `MAV2` manifest. It adds the edge records (with their consumer
+//!   fields), the relation edges and the pinned trees to every manifest.
 
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
+use crate::manifest::ManifestFormat;
 use crate::sha256::sha256;
 use crate::verify::ManifestEntry;
 
@@ -52,6 +61,22 @@ pub enum FindingCode {
     DeclaredVersionUnpublished,
     /// A pinned artifact is not consumed by any edge.
     UnconsumedPin,
+    /// A pinned tree directory does not exist.
+    MissingTree,
+    /// A pinned tree directory could not be listed or read.
+    UnreadableTree,
+    /// A pinned tree cannot be verified by the artifact source.
+    UnverifiableTree,
+    /// A pinned tree does not hash to the declared tree digest.
+    TreeDigestMismatch,
+    /// A pinned tree holds a different number of files than declared.
+    TreeFileCountMismatch,
+    /// A relation edge names a crate the snapshot does not know.
+    RelationCrateUnknown,
+    /// No published version satisfies a relation edge's range.
+    RelationVersionUnpublished,
+    /// A relation edge's schema disagrees with the pinned artifact.
+    RelationSchemaMismatch,
 }
 
 impl FindingCode {
@@ -68,6 +93,14 @@ impl FindingCode {
             FindingCode::DeclaredCrateUnknown => "DECLARED-CRATE-UNKNOWN",
             FindingCode::DeclaredVersionUnpublished => "DECLARED-VERSION-UNPUBLISHED",
             FindingCode::UnconsumedPin => "UNCONSUMED-PIN",
+            FindingCode::MissingTree => "MISSING-TREE",
+            FindingCode::UnreadableTree => "UNREADABLE-TREE",
+            FindingCode::UnverifiableTree => "UNVERIFIABLE-TREE",
+            FindingCode::TreeDigestMismatch => "TREE-DIGEST-MISMATCH",
+            FindingCode::TreeFileCountMismatch => "TREE-FILE-COUNT-MISMATCH",
+            FindingCode::RelationCrateUnknown => "RELATION-CRATE-UNKNOWN",
+            FindingCode::RelationVersionUnpublished => "RELATION-VERSION-UNPUBLISHED",
+            FindingCode::RelationSchemaMismatch => "RELATION-SCHEMA-MISMATCH",
         }
     }
 }
@@ -150,6 +183,25 @@ impl RecordFields for crate::manifest::Declaration {
     }
 }
 
+impl RecordFields for crate::manifest::Relation {
+    fn crate_name(&self) -> &str {
+        &self.crate_name
+    }
+    fn artifact(&self) -> &str {
+        &self.artifact
+    }
+}
+
+impl RecordFields for crate::manifest::Tree {
+    /// A tree names no crate; its name stands in for one.
+    fn crate_name(&self) -> &str {
+        &self.name
+    }
+    fn artifact(&self) -> &str {
+        &self.root
+    }
+}
+
 /// A one-line summary of one verified manifest.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ManifestSummary {
@@ -168,10 +220,18 @@ pub struct ManifestSummary {
     pub requires: usize,
     /// How many declared (unpinned) edges the manifest carries.
     pub declares: usize,
+    /// How many shape-level relation edges the manifest carries.
+    pub relations: usize,
+    /// How many directory trees the manifest pins.
+    pub trees: usize,
     /// One line per pinned artifact: the crate, the artifact path and the
     /// declared digest. The report digest covers these, so a manifest whose
     /// claims changed produces a different digest even when nothing failed.
     pub pins: Vec<String>,
+    /// One line per edge: the canonical directive text of the edge.
+    pub edges: Vec<String>,
+    /// One line per pinned tree: the canonical directive text of the tree.
+    pub tree_lines: Vec<String>,
 }
 
 /// The result of verifying a manifest set.
@@ -181,6 +241,9 @@ pub struct Report {
     pub manifests: Vec<ManifestSummary>,
     /// The findings, in canonical order.
     pub findings: Vec<Finding>,
+    /// Which rendering this report uses: 1 for a MAV1-only set, 2 when a
+    /// MAV2 manifest is present.
+    pub version: u8,
 }
 
 impl Report {
@@ -193,6 +256,14 @@ impl Report {
                 .then(a.code.as_str().cmp(b.code.as_str()))
                 .then(a.detail.cmp(&b.detail))
         });
+        let version = if entries
+            .iter()
+            .any(|e| e.manifest.format == ManifestFormat::V2)
+        {
+            2
+        } else {
+            1
+        };
         Self {
             manifests: entries
                 .iter()
@@ -208,6 +279,8 @@ impl Report {
                     provides: e.manifest.provides.len(),
                     requires: e.manifest.requires.len(),
                     declares: e.manifest.declares.len(),
+                    relations: e.manifest.relations.len(),
+                    trees: e.manifest.trees.len(),
                     pins: e
                         .manifest
                         .provides
@@ -222,9 +295,17 @@ impl Report {
                             )
                         })
                         .collect(),
+                    edges: edge_lines(&e.manifest),
+                    tree_lines: e
+                        .manifest
+                        .trees
+                        .iter()
+                        .map(crate::manifest::render_tree)
+                        .collect(),
                 })
                 .collect(),
             findings,
+            version,
         }
     }
 
@@ -254,23 +335,52 @@ impl Report {
     /// The text is a pure function of the report: same findings, same bytes.
     pub fn text(&self) -> String {
         let mut out = String::new();
-        out.push_str("MAV-REPORT-1\n");
+        if self.version == 1 {
+            out.push_str("MAV-REPORT-1\n");
+        } else {
+            out.push_str("MAV-REPORT-2\n");
+        }
         out.push_str(&alloc::format!("manifests: {}\n", self.manifests.len()));
         for manifest in &self.manifests {
-            out.push_str(&alloc::format!(
-                "manifest {} subject={} schema={} generated_ms={} provides={} requires={} declares={}\n",
-                manifest.label,
-                manifest.subject,
-                manifest.schema,
-                manifest.generated_ms,
-                manifest.provides,
-                manifest.requires,
-                manifest.declares
-            ));
+            if self.version == 1 {
+                out.push_str(&alloc::format!(
+                    "manifest {} subject={} schema={} generated_ms={} provides={} requires={} declares={}\n",
+                    manifest.label,
+                    manifest.subject,
+                    manifest.schema,
+                    manifest.generated_ms,
+                    manifest.provides,
+                    manifest.requires,
+                    manifest.declares
+                ));
+            } else {
+                out.push_str(&alloc::format!(
+                    "manifest {} subject={} schema={} generated_ms={} provides={} requires={} declares={} relations={} trees={}\n",
+                    manifest.label,
+                    manifest.subject,
+                    manifest.schema,
+                    manifest.generated_ms,
+                    manifest.provides,
+                    manifest.requires,
+                    manifest.declares,
+                    manifest.relations,
+                    manifest.trees
+                ));
+            }
         }
         for manifest in &self.manifests {
             for pin in &manifest.pins {
                 out.push_str(&alloc::format!("pin {} {}\n", manifest.label, pin));
+            }
+        }
+        if self.version == 2 {
+            for manifest in &self.manifests {
+                for edge in &manifest.edges {
+                    out.push_str(&alloc::format!("edge {} {}\n", manifest.label, edge));
+                }
+                for tree in &manifest.tree_lines {
+                    out.push_str(&alloc::format!("tree {} {}\n", manifest.label, tree));
+                }
             }
         }
         out.push_str(&alloc::format!("errors: {}\n", self.error_count()));
@@ -301,6 +411,21 @@ impl Report {
         }
         out
     }
+}
+
+/// The canonical directive text of every edge in a manifest.
+fn edge_lines(manifest: &crate::manifest::Manifest) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for requirement in &manifest.requires {
+        out.push(crate::manifest::render_requirement(requirement));
+    }
+    for declaration in &manifest.declares {
+        out.push(crate::manifest::render_declaration(declaration));
+    }
+    for relation in &manifest.relations {
+        out.push(crate::manifest::render_relation(relation));
+    }
+    out
 }
 
 /// Lowercase hex of a 32-byte digest.

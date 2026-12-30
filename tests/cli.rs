@@ -43,7 +43,7 @@ fn version_flag_prints_the_version() {
         .expect("run mav-verify");
     assert!(out.status.success());
     let text = String::from_utf8_lossy(&out.stdout);
-    assert_eq!(text.trim(), "mav-verify 0.1.0");
+    assert_eq!(text.trim(), "mav-verify 0.1.1");
 }
 
 #[test]
@@ -138,6 +138,79 @@ fn a_tampered_artifact_exits_one_and_names_the_record() {
     );
 
     let _ = std::fs::remove_dir_all(&scratch);
+}
+
+#[test]
+fn a_mav2_manifest_set_exits_zero() {
+    let root = fixtures_dir().join("mav2");
+    let out = Command::new(bin())
+        .arg(root.join("demo.mav"))
+        .arg("--root")
+        .arg(&root)
+        .output()
+        .expect("run mav-verify");
+    assert!(
+        out.status.success(),
+        "clean MAV2 set failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(text.contains("MAV-REPORT-2"));
+    assert!(text.contains("errors: 0"));
+}
+
+#[test]
+fn a_tampered_tree_file_exits_one_and_names_the_record() {
+    // Copy the MAV2 fixture tree, flip a byte in one tree file, and
+    // verify the copy.
+    let scratch = std::env::temp_dir().join(format!("mav-cli-tree-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&scratch);
+    std::fs::create_dir_all(&scratch).expect("scratch dir");
+    copy_tree(&fixtures_dir().join("mav2"), &scratch);
+
+    // Flip one byte of one file inside the pinned tree.
+    let target = scratch.join("tree/nested/c.txt");
+    let mut bytes = std::fs::read(&target).expect("read tree file");
+    bytes[0] ^= 0x01;
+    std::fs::write(&target, &bytes).expect("write tree file");
+
+    let out = Command::new(bin())
+        .arg(scratch.join("demo.mav"))
+        .arg("--root")
+        .arg(&scratch)
+        .output()
+        .expect("run mav-verify");
+    assert_eq!(out.status.code(), Some(1), "tampered tree must exit 1");
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("TREE-DIGEST-MISMATCH"),
+        "stderr should name the failure: {stderr}"
+    );
+    assert!(
+        stderr.contains("tiny-tree"),
+        "stderr should name the tree: {stderr}"
+    );
+    assert!(
+        stderr.contains("d73f789ebddaa96436237df93f2cc9edad781f33a1cac0c87bd6e0c57c41d93f"),
+        "stderr should name the declared digest: {stderr}"
+    );
+
+    let _ = std::fs::remove_dir_all(&scratch);
+}
+
+/// Copy a directory tree, recursively.
+fn copy_tree(src: &Path, dst: &Path) {
+    for entry in std::fs::read_dir(src).expect("read dir") {
+        let entry = entry.expect("dir entry");
+        let from = entry.path();
+        let to = dst.join(entry.file_name());
+        if from.is_dir() {
+            std::fs::create_dir_all(&to).expect("mkdir");
+            copy_tree(&from, &to);
+        } else {
+            std::fs::copy(&from, &to).expect("copy");
+        }
+    }
 }
 
 #[test]

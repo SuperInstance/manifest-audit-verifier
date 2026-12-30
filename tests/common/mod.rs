@@ -40,6 +40,55 @@ impl ArtifactSource for DirSource {
             )),
         }
     }
+
+    fn list_dir(
+        &self,
+        root: &str,
+        path: &str,
+    ) -> Result<Vec<String>, manifest_audit_verifier::verify::ArtifactError> {
+        let base = Path::new(root).join(path);
+        let mut out = Vec::new();
+        walk(&base, &base, &mut out)?;
+        Ok(out)
+    }
+}
+
+/// Collect the regular files under `dir`, relative to `base`.
+fn walk(
+    base: &Path,
+    dir: &Path,
+    out: &mut Vec<String>,
+) -> Result<(), manifest_audit_verifier::verify::ArtifactError> {
+    let entries = match std::fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            return Err(manifest_audit_verifier::verify::ArtifactError::NotFound)
+        }
+        Err(err) => {
+            return Err(manifest_audit_verifier::verify::ArtifactError::Io(
+                err.to_string(),
+            ))
+        }
+    };
+    for entry in entries {
+        let entry = entry.expect("dir entry");
+        let path = entry.path();
+        let kind = entry.file_type().expect("file type");
+        if kind.is_dir() {
+            walk(base, &path, out)?;
+        } else if kind.is_file() {
+            let relative = path.strip_prefix(base).expect("under base");
+            let mut text = String::new();
+            for component in relative.components() {
+                if !text.is_empty() {
+                    text.push('/');
+                }
+                text.push_str(&component.as_os_str().to_string_lossy());
+            }
+            out.push(text);
+        }
+    }
+    Ok(())
 }
 
 /// Load one manifest file from a fixture directory.

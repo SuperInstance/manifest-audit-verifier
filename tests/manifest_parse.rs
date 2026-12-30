@@ -43,13 +43,24 @@ fn rejects_an_empty_manifest() {
 
 #[test]
 fn rejects_a_bad_magic_line() {
-    let text = "MAV2\nmanifest demo-crate@0.1.0\n";
+    // MAV1 and MAV2 are the two accepted magics; anything else is bad.
+    let text = "MAV3\nmanifest demo-crate@0.1.0\n";
     assert_eq!(
         parse_manifest(text),
         Err(ManifestError::BadMagic {
             line: 1,
-            found: "MAV2".to_string()
+            found: "MAV3".to_string()
         })
+    );
+}
+
+#[test]
+fn accepts_the_mav2_magic_line() {
+    let text = "MAV2\nmanifest demo-crate@0.1.0\nschema demo/manifest/v1\ngenerated_ms 0\n";
+    let m = parse_manifest(text).expect("valid MAV2 manifest");
+    assert_eq!(
+        m.format,
+        manifest_audit_verifier::manifest::ManifestFormat::V2
     );
 }
 
@@ -264,7 +275,7 @@ fn rejects_a_wrong_keyword_inside_a_provides_line() {
 fn rejects_every_malformed_vector() {
     let cases: Vec<(&str, String)> = vec![
         ("empty", String::new()),
-        ("bad magic", "MAV2\n".to_string()),
+        ("bad magic", "MAV3\n".to_string()),
         (
             "unknown directive",
             format!("{HEAD}consumes x@0.1.0 artifact out/x.bin\n"),

@@ -27,10 +27,11 @@ against a registry snapshot.
 |---|---|
 | Schema and rule validity | Is the manifest itself well formed? Every rejection names the line. |
 | Local evidence | Does each pinned artifact exist, and does it hash to the declared digest? |
+| Tree evidence | Does each pinned directory hold the files it claims, and do they fold to the declared tree digest? |
 | Registry agreement | Does each pinned version exist, and does each declared range admit a published version? |
 | Cross-crate consistency | Is every `requires` edge matched by a `provides` record at a version inside its range? |
 
-A manifest that passes all four proves a specific thing: *the bytes this
+A manifest that passes all five proves a specific thing: *the bytes this
 audit named are the bytes on disk, they came from the crates and versions the
 manifest says, and the edges between them are consistent.* It does not say
 the artifacts are correct, only that they are what the manifest claims.
@@ -88,6 +89,40 @@ declares tensor-region-merge@^0.1.0 artifact artifacts/merge.jsonl
 Artifact paths are relative to the manifest's directory (or to `--root`).
 Version ranges read the way Cargo reads them: `^`, `=`, `>=`, `>`, `<=`, `<`,
 `*`, and comma-separated conjunctions. A bare version is a caret requirement.
+
+### MAV2
+
+The magic line `MAV1` selects the frozen grammar. The magic line `MAV2`
+selects the revision that adds three things — a `MAV1` manifest stays valid,
+byte for byte, and the new directives are rejected in one:
+
+```text
+MAV2
+manifest camel@0.1.3
+schema camel/conformance/v1
+generated_ms 1798644226214
+# One number certifies a whole corpus.
+tree camel-p2-corpus root=conformance/fixtures/p2 files=481 sha256=cb37dd5270cdad02ec2105c3fdb5f1d450b7ffc75967a97107dee7000f968eb4
+# The consumer of an edge can now be named.
+requires verdict-log@^0.1.4 artifact verdict-log/schema/verdict-log.run.v1.schema.json by weight-journal@0.1.1
+# A coupling by shape, not by bytes.
+conforms-to weight-journal@^0.1.1 artifact weight-journal/src/adapter.rs schema verdict-log/run/v1
+mirrors weight-journal@^0.1.1 artifact weight-journal/src/adapter.rs
+```
+
+| Directive | Meaning |
+|---|---|
+| `tree <name> root=<relpath> files=<N> sha256=<64 hex>` | A pinned directory: the files under `root` must fold to the declared tree digest. |
+| `requires ... by <consumer-id>` | The optional consumer of a `requires` edge. Documentation only. |
+| `conforms-to <crate>@<range> artifact <path> [schema <id>]` | A coupling by shape: the consumer implements the named schema. |
+| `mirrors <crate>@<range> artifact <path> [schema <id>]` | A coupling by shape: the consumer mirrors the named layout. |
+
+The tree digest is exactly defined in
+[`docs/manifest-format.md`](docs/manifest-format.md): sort the files by
+their path relative to the tree root, concatenate
+`<relpath>\n<sha256hex>\n` for each, and take the SHA-256 of that. The fold
+is available as `manifest_audit_verifier::tree_digest`, which needs no
+filesystem, and `mav-verify` walks the tree when it has filesystem access.
 
 ## The registry snapshot
 

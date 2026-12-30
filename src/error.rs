@@ -110,6 +110,44 @@ pub enum ManifestError {
         /// Line number of the unterminated line.
         line: u32,
     },
+    /// A MAV2-only directive or field appeared in a `MAV1` manifest.
+    ///
+    /// The MAV1 grammar is frozen: a manifest that uses the new syntax
+    /// must declare the `MAV2` magic.
+    RequiresMav2 {
+        /// Line number of the offending line.
+        line: u32,
+        /// The feature that needs MAV2.
+        feature: String,
+    },
+    /// A consumer id is not a usable free-form token.
+    BadConsumer {
+        /// Line number of the offending line.
+        line: u32,
+        /// The offending value.
+        value: String,
+    },
+    /// A tree name is not a valid identifier.
+    BadTreeName {
+        /// Line number of the offending line.
+        line: u32,
+        /// The offending value.
+        value: String,
+    },
+    /// A tree file count is not a non-negative integer.
+    BadTreeFileCount {
+        /// Line number of the offending line.
+        line: u32,
+        /// The offending value.
+        value: String,
+    },
+    /// A tree root is not a safe relative path.
+    BadTreeRoot {
+        /// Line number of the offending line.
+        line: u32,
+        /// The offending value.
+        value: String,
+    },
 }
 
 impl fmt::Display for ManifestError {
@@ -175,6 +213,33 @@ impl fmt::Display for ManifestError {
             }
             ManifestError::MissingTrailingNewline { line } => {
                 write!(f, "line {line}: final line is not newline-terminated")
+            }
+            ManifestError::RequiresMav2 { line, feature } => {
+                write!(
+                    f,
+                    "line {line}: {feature:?} requires the MAV2 format (magic MAV2)"
+                )
+            }
+            ManifestError::BadConsumer { line, value } => {
+                write!(
+                    f,
+                    "line {line}: consumer id {value:?} is not a usable free-form id"
+                )
+            }
+            ManifestError::BadTreeName { line, value } => {
+                write!(f, "line {line}: tree name {value:?} is not an identifier")
+            }
+            ManifestError::BadTreeFileCount { line, value } => {
+                write!(
+                    f,
+                    "line {line}: tree file count {value:?} is not a non-negative integer"
+                )
+            }
+            ManifestError::BadTreeRoot { line, value } => {
+                write!(
+                    f,
+                    "line {line}: tree root {value:?} is not a safe relative path"
+                )
             }
         }
     }

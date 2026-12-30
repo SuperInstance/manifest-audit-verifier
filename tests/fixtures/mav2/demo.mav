@@ -1,0 +1,20 @@
+MAV2
+# A MAV2 manifest: a pinned tree, a consumer field on a requires edge and
+# the two shape-level relation edges.
+#
+# The tree digest below is the MAV2 tree digest of the three files under
+# tree/:
+#
+#   a.txt\n<sha256 of a.txt>\n
+#   b.txt\n<sha256 of b.txt>\n
+#   nested/c.txt\n<sha256 of nested/c.txt>\n
+#
+# sorted by relative path and folded with SHA-256.
+manifest mav2-demo@0.1.0
+schema manifest-audit-verifier/manifest/v2
+generated_ms 1767225600000
+tree tiny-tree root=tree files=3 sha256=d73f789ebddaa96436237df93f2cc9edad781f33a1cac0c87bd6e0c57c41d93f
+provides claim-surface@0.1.4 artifact evidence/scan.json sha256 521a516ce0782cac6ac9346527847088052ef23312d2ef5aa85dc80a47e9de7d schema lean-trust-scan/scan/v1
+requires claim-surface@^0.1.4 artifact evidence/scan.json by lean-trust-scan@0.1.4
+conforms-to claim-surface@^0.1.4 artifact evidence/scan.json schema lean-trust-scan/scan/v1
+mirrors claim-surface@^0.1.4 artifact evidence/scan.json schema lean-trust-scan/scan/v1

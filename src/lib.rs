@@ -48,6 +48,7 @@ pub mod manifest;
 pub mod registry;
 pub mod report;
 pub mod sha256;
+pub mod tree;
 pub mod verify;
 pub mod version;
 
@@ -56,9 +57,11 @@ pub mod fs;
 
 pub use error::{ManifestError, RegistryError, VersionError};
 pub use manifest::{
-    parse_manifest, Declaration, Manifest, Provides, Requirement, MAGIC, MANIFEST_SCHEMA,
+    parse_manifest, Declaration, Manifest, ManifestFormat, Provides, Relation, RelationKind,
+    Requirement, Tree, MAGIC, MAGIC_V2, MANIFEST_SCHEMA,
 };
 pub use registry::Registry;
 pub use report::{Finding, FindingCode, ManifestSummary, Report, Severity};
+pub use tree::{tree_digest, tree_digest_hex, TreeFile};
 pub use verify::{verify, ArtifactSource, ManifestEntry, VerifyInput};
 pub use version::{Version, VersionReq};

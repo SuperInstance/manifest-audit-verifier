@@ -1,0 +1,48 @@
+MAV2
+# The camel conformance corpus, expressed as MAV2 over REAL artifacts.
+#
+# Sources: the SuperInstance/camel repository at v0.1.3 (HEAD 763404a).
+# NOTE: conformance/ is NOT part of the published camel 0.1.3 .crate
+# tarball (which ships src/ and tests/ only), so 'camel@0.1.3' here is a
+# proxy for the repository state, not a statement about crate contents.
+#
+# MAV2 GAP CLOSED: the P2 corpus is pinned by ONE tree directive instead
+# of a 20-file sample. All 481 files under conformance/fixtures/p2 are
+# covered by:
+#
+#   tree p2-corpus root=conformance/fixtures/p2 files=481 sha256=cb37dd...
+#
+# The digest is MAV2's own convention: sha256 over the sorted
+# concatenation of '<relpath> NEWLINE <sha256hex> NEWLINE' lines, with
+# <relpath> relative to the tree root. It is NOT camel's gen_pairs.py
+# convention ('<sha256>  <relpath>'), so this value differs from camel's own
+# 6acd927778a1175ad44caa4ebd850a0ea4c6121f749820b085074d878aa6ea0d
+# corpus digest. The two digests describe the same 481 files; the
+# conventions differ, so the numbers differ.
+#
+# Artifact paths are relative to the camel repository root. Verify with:
+#   mav-verify camel-conformance.mav --registry cratesio-snapshot.txt --root .
+manifest camel@0.1.3
+schema camel/conformance/v1
+generated_ms 1798644226214
+#
+# Pinned artifacts outside the tree (the tree covers the P2 corpus).
+provides camel@0.1.3 artifact conformance/tools/gen_pairs.py sha256 ea195c555d802f6f31a43b376b1e3907bff653cfaa4da134d79c3526f9a5cf46 schema camel/conformance-tools/v1
+provides camel@0.1.3 artifact conformance/fixtures/golden.pair sha256 cfa6a4ab5b4b892e2647a4cf0a0ef68b5a2ed7b8dc9ce3bcddda21dacbf6889e schema camel/cam-pair/v1
+provides camel@0.1.3 artifact conformance/fixtures/manifest.tsv sha256 1af29dff3584ddef8d24f1bb5b0858c0bec01fc8c2f18707ef6adb3fd7933698 schema camel/fixture-manifest/v1
+provides camel@0.1.3 artifact conformance/fixtures/p2/manifest.tsv sha256 228ff262272219a012399d361a7eeddb89f99d0273622fd83009e4b4e5dd910a schema camel/fixture-manifest/v1
+provides camel@0.1.3 artifact conformance/results/p2-results.json sha256 093a19b704766b4d806bad98e39565bb687a4bcb67bc5615dd8c2aacd05d46a8 schema camel/conformance-results/v1
+#
+# The P2 corpus, as one tree.
+tree p2-corpus root=conformance/fixtures/p2 files=481 sha256=cb37dd5270cdad02ec2105c3fdb5f1d450b7ffc75967a97107dee7000f968eb4
+#
+# Consumption edges, each naming its consumer.
+requires camel@^0.1.3 artifact conformance/tools/gen_pairs.py by camel/conformance-generator
+requires camel@^0.1.3 artifact conformance/fixtures/golden.pair by camel/camel-verify
+requires camel@^0.1.3 artifact conformance/fixtures/manifest.tsv by camel/corpus-index
+requires camel@^0.1.3 artifact conformance/fixtures/p2/manifest.tsv by camel/corpus-index
+requires camel@^0.1.3 artifact conformance/results/p2-results.json by camel/conformance-report
+#
+# Shape-level relations.
+conforms-to camel@^0.1.3 artifact conformance/fixtures/p2/manifest.tsv schema camel/fixture-manifest/v1
+mirrors camel@^0.1.3 artifact conformance/fixtures/golden.pair schema camel/cam-pair/v1
