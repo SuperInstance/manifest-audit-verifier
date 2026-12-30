@@ -1,0 +1,6 @@
+MAV1
+# lean-trust-scan output consumed by the trust-frontier-style audit.
+manifest lean-trust-scan@0.1.4
+schema lean-trust-scan/manifest/v1
+generated_ms 1767225600000
+provides lean-trust-scan@0.1.4 artifact evidence/scan.json sha256 521a516ce0782cac6ac9346527847088052ef23312d2ef5aa85dc80a47e9de7d schema lean-trust-scan/scan/v1

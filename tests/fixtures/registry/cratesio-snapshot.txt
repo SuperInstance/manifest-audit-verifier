@@ -1,0 +1,21 @@
+# crates.io registry snapshot
+# fetched 2026-12-30 (UTC) from https://crates.io/api/v1/crates/<name>
+# derived from the recorded API responses in ./api/ (one JSON file per crate)
+# format: one '<crate> <version>' pair per line
+claim-surface 0.1.0
+claim-surface 0.1.1
+claim-surface 0.1.2
+claim-surface 0.1.3
+claim-surface 0.1.4
+lean-trust-scan 0.1.0
+lean-trust-scan 0.1.1
+lean-trust-scan 0.1.2
+lean-trust-scan 0.1.3
+lean-trust-scan 0.1.4
+tensor-region-merge 0.1.0
+verdict-log 0.1.0
+verdict-log 0.1.1
+verdict-log 0.1.2
+verdict-log 0.1.3
+verdict-weight 0.1.0
+weight-journal 0.1.0

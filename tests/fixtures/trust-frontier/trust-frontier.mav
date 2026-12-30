@@ -1,0 +1,10 @@
+MAV1
+# A trust-frontier-style audit pipeline that consumes claim-surface and
+# lean-trust-scan artifacts. The consumption edges name a version range; the
+# providing manifests pin the exact version that was actually used.
+manifest trust-frontier-report@0.1.0
+schema manifest-audit-verifier/manifest/v1
+generated_ms 1767225600000
+requires claim-surface@^0.1.4 artifact evidence/decls.jsonl
+requires claim-surface@^0.1.4 artifact evidence/theorems.jsonl
+requires lean-trust-scan@^0.1.4 artifact evidence/scan.json

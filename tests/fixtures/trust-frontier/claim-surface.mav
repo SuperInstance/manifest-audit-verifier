@@ -1,0 +1,9 @@
+MAV1
+# claim-surface output consumed by the trust-frontier-style audit.
+# The two evidence files below are small, real files: their digests are the
+# SHA-256 of the bytes on disk, computed with sha256sum.
+manifest claim-surface@0.1.4
+schema claim-surface/manifest/v1
+generated_ms 1767225600000
+provides claim-surface@0.1.4 artifact evidence/decls.jsonl sha256 8acd163d47de36065bc5a60c77ecf16177f85c332f30ae0af3517d62f10e7302 schema claim-surface/declarations/v1
+provides claim-surface@0.1.4 artifact evidence/theorems.jsonl sha256 6b038c1e401ae36e5bc665169a6f79618a05b5112dfeab2fd8a7419c4c1f82b5 schema claim-surface/theorems/v1

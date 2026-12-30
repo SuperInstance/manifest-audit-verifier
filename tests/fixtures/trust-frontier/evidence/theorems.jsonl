@@ -1,0 +1,2 @@
+{"kind":"theorem","fqn":"AdelicSymplecticBasics.Adelic","short_name":"Adelic","namespace":"AdelicSymplecticBasics","line":91,"prop_valued":true,"type_of_alias":false,"digest":"b41d0e7c92aa3f56"}
+{"kind":"theorem","fqn":"LocalFactorsTheory.IsLaurentPolynomialInPower","short_name":"IsLaurentPolynomialInPower","namespace":"LocalFactorsTheory","line":52,"prop_valued":true,"type_of_alias":false,"digest":"6a683cb4cee9ff4f"}

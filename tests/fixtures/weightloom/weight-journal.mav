@@ -1,0 +1,12 @@
+MAV1
+# The weightloom stack: weight-journal -> verdict-weight -> tensor-region-merge.
+#
+# weight-journal.mav publishes the journal artifact; verdict-weight.mav
+# consumes it and publishes its own run record; tensor-region-merge.mav
+# consumes the run record. The tensor-region-merge edge is *declared*, not
+# pinned: its bytes are not materialized here, so only the registry snapshot
+# can vouch for the version.
+manifest weight-journal@0.1.0
+schema weight-journal/manifest/v1
+generated_ms 1767225600000
+provides weight-journal@0.1.0 artifact artifacts/journal.bin sha256 ce55375cae8c5bad75c575b269d60842b620a24980c1d422b4c16dbf8e221dd3 schema weight-journal/journal/v1

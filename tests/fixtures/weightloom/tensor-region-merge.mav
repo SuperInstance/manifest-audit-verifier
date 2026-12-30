@@ -1,0 +1,5 @@
+MAV1
+manifest tensor-region-merge@0.1.0
+schema tensor-region-merge/manifest/v1
+generated_ms 1767225600000
+requires verdict-weight@^0.1.0 artifact artifacts/run.jsonl

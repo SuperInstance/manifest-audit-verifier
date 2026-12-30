@@ -1,0 +1,7 @@
+MAV1
+manifest verdict-weight@0.1.0
+schema verdict-weight/manifest/v1
+generated_ms 1767225600000
+provides verdict-weight@0.1.0 artifact artifacts/run.jsonl sha256 8341fc032b922e84c52bcc439243a23a4784713d508a79a5a669f2ace2af190f schema verdict-log/run/v1
+requires weight-journal@^0.1.0 artifact artifacts/journal.bin
+declares tensor-region-merge@^0.1.0 artifact artifacts/merge.jsonl

@@ -1,0 +1,3 @@
+WLJN
+weight-journal fixture artifact: 3 append-only hash-chained records.
+This file exists so the manifest can pin a real artifact with a real digest.
